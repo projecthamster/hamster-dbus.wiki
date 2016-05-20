@@ -5,6 +5,11 @@ where one is deleted and one not.
 
 ### GetFact
 * The way fact.delta is implemented seem broken. We do not actually compute the delta but just instantiate ``datetime.timedelta()``.
+* It is worth noting that whilst ``db.__get_fact`` returns a ``category.id``
+  and even provides a default value in case ``category=None`` none of this
+  is relevant for this method as this information gets lost upon conversion
+  into a ``DBusFact`` which simply does not include ``category.pk`` info.
+
 
 ### AddFact
 * Takes a ``temporary`` kwarg, that is never actually used in the legacy method.
