@@ -8,3 +8,7 @@ where one is deleted and one not.
 
 ### AddFact
 * Takes a ``temporary`` kwarg, that is never actually used in the legacy method.
+  * To make matters worse, ``AddFact`` does call ``storage.add_fact`` without passing its own ``temporary`` kwarg.
+  ``storage.add_fact`` however will now use its default value for ``temporary=False`` to still trigger any existing 
+   temporary-mechanic in ``db.__add_fact``.
+
