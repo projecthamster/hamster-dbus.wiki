@@ -10,6 +10,12 @@ where one is deleted and one not.
   is relevant for this method as this information gets lost upon conversion
   into a ``DBusFact`` which simply does not include ``category.pk`` info.
 
+### GetFacts
+* From ``hamster.client.get_facts``:
+  * Returns facts for the time span matching the optional filter criteria.
+  * In search terms comma (``,``) translates to boolean OR and space (`` ``) to boolean AND.
+  * Filter is applied to tags, categories, activity names and description
+
 
 ### AddFact
 * Takes a ``temporary`` kwarg, that is never actually used in the legacy method.
